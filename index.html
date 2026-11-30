@@ -69,6 +69,123 @@
 			</table>
 		</div>
 
+		<h2>Part 2: Simulation via numerical integration</h2>
+		<p>Each call to <code>simulate</code> advances the cloth by one time step. First I compute the force on every mass. Every mass gets the external force \(\mathbf{F} = m\mathbf{a}\) from gravity. Then every enabled spring applies Hooke's law to its two masses, in opposite directions along the spring:</p>
+		\[ F_s = k_s \left(\lVert \mathbf{p}_a - \mathbf{p}_b \rVert - l\right) \]
+		<p>Bending springs use \(0.2\,k_s\) so they are weaker than the others. Next, every mass that is not pinned moves by Verlet integration with damping \(d\):</p>
+		\[ \mathbf{x}_{t+\Delta t} = \mathbf{x}_t + (1 - d)\,(\mathbf{x}_t - \mathbf{x}_{t-\Delta t}) + \mathbf{a}_t\,\Delta t^2 \]
+		<p>Finally, no spring may be longer than 110% of its rest length at the end of a step. If one is, I move its two masses toward each other by half of the extra length each, or move only one of them by the whole amount if the other is pinned.</p>
+		<p>\(k_s\) sets how stiff the springs are. With a low \(k_s\) the cloth stretches easily, so it sags far below the two pinned corners and ends up loose, with a deep curve along the top and more wrinkles. With a high \(k_s\) it keeps close to its original size, the top edge stays nearly straight and the cloth at rest is flatter. The difference shows early in the fall and stays in the resting state.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p2_ks500_a.png" width="270px"/>
+				  <figcaption>\(k_s\) = 500, falling</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_def_a.png" width="270px"/>
+				  <figcaption>\(k_s\) = 5000 (default), falling</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_ks50000_a.png" width="270px"/>
+				  <figcaption>\(k_s\) = 50000, falling</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p2_ks500_b.png" width="270px"/>
+				  <figcaption>\(k_s\) = 500, at rest</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_def_b.png" width="270px"/>
+				  <figcaption>\(k_s\) = 5000 (default), at rest</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_ks50000_b.png" width="270px"/>
+				  <figcaption>\(k_s\) = 50000, at rest</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>Density sets the mass of each point. A heavier mass needs a larger spring force to hold it up, so the springs stretch more. Raising the density therefore looks a lot like lowering \(k_s\): the heavy cloth sags more at the top and hangs with more wrinkles, and the light cloth stays flat and tight.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p2_d15_a.png" width="270px"/>
+				  <figcaption>density = 1.5, falling</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_def_a.png" width="270px"/>
+				  <figcaption>density = 15 (default), falling</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_d1500_a.png" width="270px"/>
+				  <figcaption>density = 150, falling</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p2_d15_b.png" width="270px"/>
+				  <figcaption>density = 1.5, at rest</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_def_b.png" width="270px"/>
+				  <figcaption>density = 15 (default), at rest</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_d1500_b.png" width="270px"/>
+				  <figcaption>density = 150, at rest</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>Damping removes a fraction of each mass's velocity every step. With no damping no energy is lost, so the cloth falls fast, swings back up, and keeps swinging and crumpling without ever coming to rest. With the default 0.2% it swings a little and settles. With 1% it falls slowly, like it is moving through water, and comes to rest without swinging.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p2_damp0_a.png" width="270px"/>
+				  <figcaption>damping = 0%, 1.3 s</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_damp02_a.png" width="270px"/>
+				  <figcaption>damping = 0.2% (default), 1.3 s</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_damp1_a.png" width="270px"/>
+				  <figcaption>damping = 1%, 1.3 s</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p2_damp0_b.png" width="270px"/>
+				  <figcaption>damping = 0%, 4.4 s</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_damp02_b.png" width="270px"/>
+				  <figcaption>damping = 0.2% (default), 4.4 s</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p2_damp1_b.png" width="270px"/>
+				  <figcaption>damping = 1%, 4.4 s</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>Below is <code>pinned4.json</code> at rest with the default parameters.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p2_pinned4.png" width="400px"/>
+				  <figcaption>pinned4.json at rest</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+
 		</div>
 	</body>
 </html>
