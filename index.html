@@ -389,6 +389,76 @@
 			</table>
 		</div>
 
+		<h2>Part 6: Extra Credit</h2>
+		<p>I did three extra credit items: a custom shader, wind, and a cube that the cloth can collide with.</p>
+		<p>For <code>Custom.frag</code> I made an iridescent shader that is meant to look like a soap film. The base color comes from a cosine color palette whose phase depends on \(\mathbf{n} \cdot \mathbf{v}\), so the hue cycles through the rainbow as the surface turns away from the camera. That color is lit with ambient and diffuse terms, then blended with a reflection of the environment map using a Fresnel weight, so the surface is mostly colored when seen head on and mostly mirror at grazing angles. A sharp white highlight is added on top.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p6_custom_a.png" width="400px"/>
+				  <figcaption>Custom shader on the sphere</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p6_custom_b.png" width="400px"/>
+				  <figcaption>Custom shader on the cloth</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p6_custom_pinned.png" width="400px"/>
+				  <figcaption>Custom shader on pinned2.json</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>For wind, a scene can give the cloth a <code>wind</code> vector, as in <code>scene/wind.json</code>. In <code>simulate</code> each mass gets an extra force along its normal, proportional to \(\mathbf{wind} \cdot \mathbf{n}\), so cloth facing the wind is pushed hard and cloth edge-on to it is not pushed. The force is multiplied by a gust term \(0.5 + 0.5\sin(3t + 6x + 4y)\) that changes over time and across the cloth, so the wind is stronger in some places than others and the cloth ripples. Below, a cloth pinned at its two top corners is blown back and keeps moving.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/ec_wind_a.png" width="400px"/>
+				  <figcaption>Wind, 0.7 s</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/ec_wind_b.png" width="400px"/>
+				  <figcaption>Wind, 2.2 s</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/ec_wind_c.png" width="400px"/>
+				  <figcaption>Wind, 4.4 s</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/ec_wind_d.png" width="400px"/>
+				  <figcaption>Wind, 7.8 s</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>For the new primitive I added an axis-aligned cube in <code>collision/cube.cpp</code>, loaded from a <code>cube</code> entry in the scene file as in <code>scene/cube.json</code>. A mass has collided if it is inside the cube. I find the face it is closest to, which is the axis where it is farthest from the center, and move the tangent point out to just past that face. The correction is then applied from the last position and scaled by \((1 - f)\), the same as for the sphere and plane. The cloth keeps the flat top and the corners of the cube when it drapes.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/ec_cube_a.png" width="400px"/>
+				  <figcaption>The cube</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/ec_cube_b.png" width="400px"/>
+				  <figcaption>Cloth landing on the cube</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/ec_cube_c.png" width="400px"/>
+				  <figcaption>At rest on the cube</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+
 		</div>
 	</body>
 </html>
