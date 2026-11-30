@@ -35,6 +35,9 @@
 		Website: <a href="https://cal-cs184-student.github.io/hw4-alex-dils-writeup/">cal-cs184-student.github.io/hw4-alex-dils-writeup</a>
 		<br>GitHub repo: <a href="https://github.com/cal-cs184-student/hw4-alex-dils">github.com/cal-cs184-student/hw4-alex-dils</a>
 
+		<h2>Overview</h2>
+		<p>In this homework, I built a real-time cloth simulator. The cloth is a grid of point masses joined by springs. Every time step I add up gravity and the spring forces on each mass, move the masses with Verlet integration, and then correct the result: masses are pushed out of spheres and planes, pushed away from other parts of the cloth, and springs are kept from stretching more than 10% past their rest length. After that I wrote GLSL shaders to draw the cloth with diffuse and Blinn-Phong lighting, a texture, bump and displacement mapping, and a mirror material. For me, the most interesting part was how little physics is needed for it to look like cloth. There are only masses and springs, and the wrinkles and folds come out on their own.</p>
+
 		<h2>Part 1: Masses and springs</h2>
 		<p><code>buildGrid</code> makes <code>num_width_points</code> by <code>num_height_points</code> point masses spread evenly over the cloth, in row-major order. A horizontal cloth lies in the xz plane at \(y = 1\). A vertical cloth lies in the xy plane, and each mass gets a small random z offset in \([-0.001, 0.001]\) so the cloth is not perfectly flat. A mass is pinned if its grid index is in the scene's <code>pinned</code> list.</p>
 		<p>Then I add the springs. Each mass gets structural springs to the mass on its left and the mass above it, shearing springs to the masses diagonally up-left and up-right, and bending springs to the mass two to the left and two above. A spring is skipped when that neighbor would be off the grid. I make all the masses first because the springs store pointers into the vector of masses.</p>
@@ -458,6 +461,9 @@
 			  </tr>
 			</table>
 		</div>
+
+		<h2>LLM Acknowledgement</h2>
+		<p>I used Claude (Anthropic) for most of this homework. It wrote the code for the five parts and the extra credit, scripted and ran the screenshots, generated the plaid texture, and drafted this write-up from the code and the results.</p>
 
 		</div>
 	</body>
