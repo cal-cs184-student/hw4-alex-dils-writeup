@@ -280,6 +280,115 @@
 			</table>
 		</div>
 
+		<h2>Part 5: Shaders</h2>
+		<p>A shader program is a small program that runs on the GPU and decides how geometry is drawn. The vertex shader runs once per vertex. It transforms the vertex to its position on screen and passes values like the world position, normal and uv on. It can also move the vertex, which is how displacement mapping works. Those values are interpolated across each triangle, and the fragment shader runs once per pixel and uses them, with uniforms like the light position and textures, to compute the color.</p>
+		<p>Blinn-Phong shading adds three terms. Ambient is a constant amount of light so nothing is completely black. Diffuse depends only on the angle between the normal and the light, so it looks the same from every direction. Specular is the highlight, strongest where the normal lines up with the half vector between the light and the viewer, and the exponent \(p\) sets how sharp it is. I used \(k_a = 0.1\), \(k_d = 1\), \(k_s = 0.5\) and \(p = 64\).</p>
+		\[ L = k_a I_a + k_d \frac{I}{r^2} \max(0, \mathbf{n} \cdot \mathbf{l}) + k_s \frac{I}{r^2} \max(0, \mathbf{n} \cdot \mathbf{h})^p \]
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_ambient.png" width="400px"/>
+				  <figcaption>Ambient only</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_diffuse.png" width="400px"/>
+				  <figcaption>Diffuse only</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_specular.png" width="400px"/>
+				  <figcaption>Specular only</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_phong.png" width="400px"/>
+				  <figcaption>Full Blinn-Phong</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>For texture mapping I replaced <code>texture_1.png</code> with my own blue and gold plaid.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_tex_a.png" width="400px"/>
+				  <figcaption>Texture on the sphere</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_tex_b.png" width="400px"/>
+				  <figcaption>Texture on the cloth</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>For bump and displacement mapping I used the brick texture <code>texture_3.png</code> as the height map. Bump mapping only changes the normal. It looks at how the height changes one texel over in u and v and tilts the normal by that before the Blinn-Phong calculation. Displacement mapping does the same and also moves each vertex along its normal by the height. With bump mapping the bricks look raised but the outline of the sphere is still a smooth circle. With displacement mapping the outline is bumpy too.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_bump_a.png" width="400px"/>
+				  <figcaption>Bump on the sphere</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_bump_b.png" width="400px"/>
+				  <figcaption>Bump on the cloth</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_disp_a.png" width="400px"/>
+				  <figcaption>Displacement on the sphere</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_disp_b.png" width="400px"/>
+				  <figcaption>Displacement on the cloth</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>Bump mapping looks almost the same at both sphere resolutions, since the normals come from the texture for every pixel. Displacement changes more. With 16 by 16 there are too few vertices to follow the bricks, so the outline is angular and does not match the shading. With 128 by 128 the outline has small bumps where the bricks are.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_bump16.png" width="400px"/>
+				  <figcaption>Bump, -o 16 -a 16</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_bump128.png" width="400px"/>
+				  <figcaption>Bump, -o 128 -a 128</figcaption>
+				</td>
+			  </tr>
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_disp16.png" width="400px"/>
+				  <figcaption>Displacement, -o 16 -a 16</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_disp128.png" width="400px"/>
+				  <figcaption>Displacement, -o 128 -a 128</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>The mirror shader reflects the direction to the camera about the normal and looks the result up in the environment map.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p5_mirror_a.png" width="400px"/>
+				  <figcaption>Mirror on the sphere</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p5_mirror_b.png" width="400px"/>
+				  <figcaption>Mirror on the cloth</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+
 		</div>
 	</body>
 </html>
