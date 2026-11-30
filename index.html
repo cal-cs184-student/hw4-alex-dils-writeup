@@ -1,7 +1,6 @@
-<html>
-	<head>
-		<script src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=default'></script>
-		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<html><head>
+		<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.4/MathJax.js?config=default"></script>
+		<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&amp;display=swap" rel="stylesheet">
 		<style>
 			h1 {
 				text-align: center;
@@ -43,33 +42,33 @@
 		<p>Then I add the springs. Each mass gets structural springs to the mass on its left and the mass above it, shearing springs to the masses diagonally up-left and up-right, and bending springs to the mass two to the left and two above. A spring is skipped when that neighbor would be off the grid. I make all the masses first because the springs store pointers into the vector of masses.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p1_overview.png" width="400px"/>
+				  <img src="assets/p1_overview.png" width="400px">
 				  <figcaption>pinned2.json, whole cloth</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p1_close.png" width="400px"/>
+				  <img src="assets/p1_close.png" width="400px">
 				  <figcaption>pinned2.json, closer</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p1_noshear.png" width="400px"/>
+				  <img src="assets/p1_noshear.png" width="400px">
 				  <figcaption>Without shearing constraints</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p1_shear.png" width="400px"/>
+				  <img src="assets/p1_shear.png" width="400px">
 				  <figcaption>Only shearing constraints</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p1_all.png" width="400px"/>
+				  <img src="assets/p1_all.png" width="400px">
 				  <figcaption>All constraints</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 
 		<h2>Part 2: Simulation via numerical integration</h2>
@@ -81,112 +80,112 @@
 		<p>\(k_s\) sets how stiff the springs are. With a low \(k_s\) the cloth stretches easily, so it sags far below the two pinned corners and ends up loose, with a deep curve along the top and more wrinkles. With a high \(k_s\) it keeps close to its original size, the top edge stays nearly straight and the cloth at rest is flatter. The difference shows early in the fall and stays in the resting state.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p2_ks500_a.png" width="270px"/>
+				  <img src="assets/p2_ks500_a.png" width="270px">
 				  <figcaption>\(k_s\) = 500, falling</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_def_a.png" width="270px"/>
+				  <img src="assets/p2_def_a.png" width="270px">
 				  <figcaption>\(k_s\) = 5000 (default), falling</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_ks50000_a.png" width="270px"/>
+				  <img src="assets/p2_ks50000_a.png" width="270px">
 				  <figcaption>\(k_s\) = 50000, falling</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p2_ks500_b.png" width="270px"/>
+				  <img src="assets/p2_ks500_b.png" width="270px">
 				  <figcaption>\(k_s\) = 500, at rest</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_def_b.png" width="270px"/>
+				  <img src="assets/p2_def_b.png" width="270px">
 				  <figcaption>\(k_s\) = 5000 (default), at rest</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_ks50000_b.png" width="270px"/>
+				  <img src="assets/p2_ks50000_b.png" width="270px">
 				  <figcaption>\(k_s\) = 50000, at rest</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>Density sets the mass of each point. A heavier mass needs a larger spring force to hold it up, so the springs stretch more. Raising the density therefore looks a lot like lowering \(k_s\): the heavy cloth sags more at the top and hangs with more wrinkles, and the light cloth stays flat and tight.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p2_d15_a.png" width="270px"/>
+				  <img src="assets/p2_d15_a.png" width="270px">
 				  <figcaption>density = 1.5, falling</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_def_a.png" width="270px"/>
+				  <img src="assets/p2_def_a.png" width="270px">
 				  <figcaption>density = 15 (default), falling</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_d1500_a.png" width="270px"/>
+				  <img src="assets/p2_d1500_a.png" width="270px">
 				  <figcaption>density = 150, falling</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p2_d15_b.png" width="270px"/>
+				  <img src="assets/p2_d15_b.png" width="270px">
 				  <figcaption>density = 1.5, at rest</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_def_b.png" width="270px"/>
+				  <img src="assets/p2_def_b.png" width="270px">
 				  <figcaption>density = 15 (default), at rest</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_d1500_b.png" width="270px"/>
+				  <img src="assets/p2_d1500_b.png" width="270px">
 				  <figcaption>density = 150, at rest</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>Damping removes a fraction of each mass's velocity every step. With no damping no energy is lost, so the cloth falls fast, swings back up, and keeps swinging and crumpling without ever coming to rest. With the default 0.2% it swings a little and settles. With 1% it falls slowly, like it is moving through water, and comes to rest without swinging.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p2_damp0_a.png" width="270px"/>
+				  <img src="assets/p2_damp0_a.png" width="270px">
 				  <figcaption>damping = 0%, 1.3 s</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_damp02_a.png" width="270px"/>
+				  <img src="assets/p2_damp02_a.png" width="270px">
 				  <figcaption>damping = 0.2% (default), 1.3 s</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_damp1_a.png" width="270px"/>
+				  <img src="assets/p2_damp1_a.png" width="270px">
 				  <figcaption>damping = 1%, 1.3 s</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p2_damp0_b.png" width="270px"/>
+				  <img src="assets/p2_damp0_b.png" width="270px">
 				  <figcaption>damping = 0%, 4.4 s</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_damp02_b.png" width="270px"/>
+				  <img src="assets/p2_damp02_b.png" width="270px">
 				  <figcaption>damping = 0.2% (default), 4.4 s</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p2_damp1_b.png" width="270px"/>
+				  <img src="assets/p2_damp1_b.png" width="270px">
 				  <figcaption>damping = 1%, 4.4 s</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>Below is <code>pinned4.json</code> at rest with the default parameters.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p2_pinned4.png" width="400px"/>
+				  <img src="assets/p2_pinned4.png" width="400px">
 				  <figcaption>pinned4.json at rest</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 
 		<h2>Part 3: Handling collisions with other objects</h2>
@@ -194,32 +193,32 @@
 		<p>For the plane, a mass has collided if it crossed the plane during this step, which I check with the signs of \((\mathbf{x} - \mathbf{p}) \cdot \mathbf{n}\) for the last and current positions. The tangent point is the current position projected onto the plane. I move it by <code>SURFACE_OFFSET</code> toward the side the mass came from, and then apply the same correction as for the sphere.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p3_ks500.png" width="270px"/>
+				  <img src="assets/p3_ks500.png" width="270px">
 				  <figcaption>\(k_s\) = 500</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p3_ks5000.png" width="270px"/>
+				  <img src="assets/p3_ks5000.png" width="270px">
 				  <figcaption>\(k_s\) = 5000 (default)</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p3_ks50000.png" width="270px"/>
+				  <img src="assets/p3_ks50000.png" width="270px">
 				  <figcaption>\(k_s\) = 50000</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>With \(k_s\) = 500 the cloth stretches under its own weight. It hugs the sphere, hangs lower and makes many narrow folds. With \(k_s\) = 50000 the cloth is stiff, so it does not wrap the sphere as tightly. The folds are fewer and wider and the edge flares outward. The default is in between.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p3_plane.png" width="400px"/>
+				  <img src="assets/p3_plane.png" width="400px">
 				  <figcaption>plane.json at rest</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 
 		<h2>Part 4: Handling self-collisions</h2>
@@ -227,60 +226,60 @@
 		<p><code>self_collide</code> looks up the list for the box the mass is in. For every other mass in it that is closer than \(2 \cdot thickness\), it computes the correction that would push the mass straight away until the two are \(2 \cdot thickness\) apart. I average these corrections, divide by <code>simulation_steps</code>, and add the result to the mass's position.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p4_a.png" width="270px"/>
+				  <img src="assets/p4_a.png" width="270px">
 				  <figcaption>1. The bottom buckles</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p4_b.png" width="270px"/>
+				  <img src="assets/p4_b.png" width="270px">
 				  <figcaption>2. Folds stack up</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p4_c.png" width="270px"/>
+				  <img src="assets/p4_c.png" width="270px">
 				  <figcaption>3. Piled in layers</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p4_d.png" width="270px"/>
+				  <img src="assets/p4_d.png" width="270px">
 				  <figcaption>4. The top lands</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p4_e.png" width="270px"/>
+				  <img src="assets/p4_e.png" width="270px">
 				  <figcaption>5. The pile spreads out</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p4_f.png" width="270px"/>
+				  <img src="assets/p4_f.png" width="270px">
 				  <figcaption>6. At rest</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>With a low density the cloth folds in a few large, smooth loops. With a high density the weight of the upper part crushes the layers under it, so the cloth crumples into many small wrinkles. \(k_s\) does the opposite: a low \(k_s\) cannot hold the weight and gives many small wrinkles, and a high \(k_s\) gives a few wide folds.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p4_d15_a.png" width="400px"/>
+				  <img src="assets/p4_d15_a.png" width="400px">
 				  <figcaption>density = 1.5</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p4_d1500_a.png" width="400px"/>
+				  <img src="assets/p4_d1500_a.png" width="400px">
 				  <figcaption>density = 150</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p4_ks500_a.png" width="400px"/>
+				  <img src="assets/p4_ks500_a.png" width="400px">
 				  <figcaption>\(k_s\) = 500</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p4_ks50000_a.png" width="400px"/>
+				  <img src="assets/p4_ks50000_a.png" width="400px">
 				  <figcaption>\(k_s\) = 50000</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 
 		<h2>Part 5: Shaders</h2>
@@ -289,107 +288,107 @@
 		\[ L = k_a I_a + k_d \frac{I}{r^2} \max(0, \mathbf{n} \cdot \mathbf{l}) + k_s \frac{I}{r^2} \max(0, \mathbf{n} \cdot \mathbf{h})^p \]
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_ambient.png" width="400px"/>
+				  <img src="assets/p5_ambient.png" width="400px">
 				  <figcaption>Ambient only</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_diffuse.png" width="400px"/>
+				  <img src="assets/p5_diffuse.png" width="400px">
 				  <figcaption>Diffuse only</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_specular.png" width="400px"/>
+				  <img src="assets/p5_specular.png" width="400px">
 				  <figcaption>Specular only</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_phong.png" width="400px"/>
+				  <img src="assets/p5_phong.png" width="400px">
 				  <figcaption>Full Blinn-Phong</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>For texture mapping I replaced <code>texture_1.png</code> with my own blue and gold plaid.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_tex_a.png" width="400px"/>
+				  <img src="assets/p5_tex_a.png" width="400px">
 				  <figcaption>Texture on the sphere</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_tex_b.png" width="400px"/>
+				  <img src="assets/p5_tex_b.png" width="400px">
 				  <figcaption>Texture on the cloth</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>For bump and displacement mapping I used the brick texture <code>texture_3.png</code> as the height map. Bump mapping only changes the normal. It looks at how the height changes one texel over in u and v and tilts the normal by that before the Blinn-Phong calculation. Displacement mapping does the same and also moves each vertex along its normal by the height. With bump mapping the bricks look raised but the outline of the sphere is still a smooth circle. With displacement mapping the outline is bumpy too.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_bump_a.png" width="400px"/>
+				  <img src="assets/p5_bump_a.png" width="400px">
 				  <figcaption>Bump on the sphere</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_bump_b.png" width="400px"/>
+				  <img src="assets/p5_bump_b.png" width="400px">
 				  <figcaption>Bump on the cloth</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_disp_a.png" width="400px"/>
+				  <img src="assets/p5_disp_a.png" width="400px">
 				  <figcaption>Displacement on the sphere</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_disp_b.png" width="400px"/>
+				  <img src="assets/p5_disp_b.png" width="400px">
 				  <figcaption>Displacement on the cloth</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>Bump mapping looks almost the same at both sphere resolutions, since the normals come from the texture for every pixel. Displacement changes more. With 16 by 16 there are too few vertices to follow the bricks, so the outline is angular and does not match the shading. With 128 by 128 the outline has small bumps where the bricks are.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_bump16.png" width="400px"/>
+				  <img src="assets/p5_bump16.png" width="400px">
 				  <figcaption>Bump, -o 16 -a 16</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_bump128.png" width="400px"/>
+				  <img src="assets/p5_bump128.png" width="400px">
 				  <figcaption>Bump, -o 128 -a 128</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_disp16.png" width="400px"/>
+				  <img src="assets/p5_disp16.png" width="400px">
 				  <figcaption>Displacement, -o 16 -a 16</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_disp128.png" width="400px"/>
+				  <img src="assets/p5_disp128.png" width="400px">
 				  <figcaption>Displacement, -o 128 -a 128</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>The mirror shader reflects the direction to the camera about the normal and looks the result up in the environment map.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p5_mirror_a.png" width="400px"/>
+				  <img src="assets/p5_mirror_a.png" width="400px">
 				  <figcaption>Mirror on the sphere</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p5_mirror_b.png" width="400px"/>
+				  <img src="assets/p5_mirror_b.png" width="400px">
 				  <figcaption>Mirror on the cloth</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 
 		<h2>Part 6: Extra Credit</h2>
@@ -397,74 +396,75 @@
 		<p>For <code>Custom.frag</code> I made an iridescent shader that is meant to look like a soap film. The base color comes from a cosine color palette whose phase depends on \(\mathbf{n} \cdot \mathbf{v}\), so the hue cycles through the rainbow as the surface turns away from the camera. That color is lit with ambient and diffuse terms, then blended with a reflection of the environment map using a Fresnel weight, so the surface is mostly colored when seen head on and mostly mirror at grazing angles. A sharp white highlight is added on top.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/p6_custom_a.png" width="400px"/>
+				  <img src="assets/p6_custom_a.png" width="400px">
 				  <figcaption>Custom shader on the sphere</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/p6_custom_b.png" width="400px"/>
+				  <img src="assets/p6_custom_b.png" width="400px">
 				  <figcaption>Custom shader on the cloth</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/p6_custom_pinned.png" width="400px"/>
+				  <img src="assets/p6_custom_pinned.png" width="400px">
 				  <figcaption>Custom shader on pinned2.json</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>For wind, a scene can give the cloth a <code>wind</code> vector, as in <code>scene/wind.json</code>. In <code>simulate</code> each mass gets an extra force along its normal, proportional to \(\mathbf{wind} \cdot \mathbf{n}\), so cloth facing the wind is pushed hard and cloth edge-on to it is not pushed. The force is multiplied by a gust term \(0.5 + 0.5\sin(3t + 6x + 4y)\) that changes over time and across the cloth, so the wind is stronger in some places than others and the cloth ripples. Below, a cloth pinned at its two top corners is blown back and keeps moving.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/ec_wind_a.png" width="400px"/>
+				  <img src="assets/ec_wind_a.png" width="400px">
 				  <figcaption>Wind, 0.7 s</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/ec_wind_b.png" width="400px"/>
+				  <img src="assets/ec_wind_b.png" width="400px">
 				  <figcaption>Wind, 2.2 s</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/ec_wind_c.png" width="400px"/>
+				  <img src="assets/ec_wind_c.png" width="400px">
 				  <figcaption>Wind, 4.4 s</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/ec_wind_d.png" width="400px"/>
+				  <img src="assets/ec_wind_d.png" width="400px">
 				  <figcaption>Wind, 7.8 s</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 		<p>For the new primitive I added an axis-aligned cube in <code>collision/cube.cpp</code>, loaded from a <code>cube</code> entry in the scene file as in <code>scene/cube.json</code>. A mass has collided if it is inside the cube. I find the face it is closest to, which is the axis where it is farthest from the center, and move the tangent point out to just past that face. The correction is then applied from the last position and scaled by \((1 - f)\), the same as for the sphere and plane. The cloth keeps the flat top and the corners of the cube when it drapes.</p>
 		<div style="display: flex; flex-direction: column; align-items: center;">
 			<table style="width: 100%; text-align: center; border-collapse: collapse;">
-			  <tr>
+			  <tbody><tr>
 				<td style="text-align: center;">
-				  <img src="assets/ec_cube_a.png" width="400px"/>
+				  <img src="assets/ec_cube_a.png" width="400px">
 				  <figcaption>The cube</figcaption>
 				</td>
 				<td style="text-align: center;">
-				  <img src="assets/ec_cube_b.png" width="400px"/>
+				  <img src="assets/ec_cube_b.png" width="400px">
 				  <figcaption>Cloth landing on the cube</figcaption>
 				</td>
 			  </tr>
 			  <tr>
 				<td style="text-align: center;">
-				  <img src="assets/ec_cube_c.png" width="400px"/>
+				  <img src="assets/ec_cube_c.png" width="400px">
 				  <figcaption>At rest on the cube</figcaption>
 				</td>
 			  </tr>
-			</table>
+			</tbody></table>
 		</div>
 
 		<h2>LLM Acknowledgement</h2>
-		<p>I used Claude (Anthropic) for most of this homework. It wrote the code for the five parts and the extra credit, scripted and ran the screenshots, generated the plaid texture, and drafted this write-up from the code and the results.</p>
+		<p>I used Claude (Anthropic) in the coding portion of this homework to write the implementation of the five parts and the extra credit, and to debug and check it. It also scripted and ran the screenshots and generated the plaid texture. For the writeup section, I used it to write the formulas so they looked good in html and to draft the explanations from the code and the results. All results were generated by the code in my repository.</p>
 
 		</div>
-	</body>
-</html>
+	
+
+</body></html>
