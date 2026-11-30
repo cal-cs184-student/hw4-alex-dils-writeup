@@ -186,6 +186,39 @@
 			</table>
 		</div>
 
+		<h2>Part 3: Handling collisions with other objects</h2>
+		<p>For the sphere, a mass has collided if it is inside the sphere. I find the tangent point, which is the point on the surface along the line from the sphere's origin through the mass. The correction vector goes from the mass's last position to the tangent point, and the new position is the last position plus the correction scaled by \((1 - f)\), where \(f\) is the friction.</p>
+		<p>For the plane, a mass has collided if it crossed the plane during this step, which I check with the signs of \((\mathbf{x} - \mathbf{p}) \cdot \mathbf{n}\) for the last and current positions. The tangent point is the current position projected onto the plane. I move it by <code>SURFACE_OFFSET</code> toward the side the mass came from, and then apply the same correction as for the sphere.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p3_ks500.png" width="270px"/>
+				  <figcaption>\(k_s\) = 500</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p3_ks5000.png" width="270px"/>
+				  <figcaption>\(k_s\) = 5000 (default)</figcaption>
+				</td>
+				<td style="text-align: center;">
+				  <img src="assets/p3_ks50000.png" width="270px"/>
+				  <figcaption>\(k_s\) = 50000</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+		<p>With \(k_s\) = 500 the cloth stretches under its own weight. It hugs the sphere, hangs lower and makes many narrow folds. With \(k_s\) = 50000 the cloth is stiff, so it does not wrap the sphere as tightly. The folds are fewer and wider and the edge flares outward. The default is in between.</p>
+		<div style="display: flex; flex-direction: column; align-items: center;">
+			<table style="width: 100%; text-align: center; border-collapse: collapse;">
+			  <tr>
+				<td style="text-align: center;">
+				  <img src="assets/p3_plane.png" width="400px"/>
+				  <figcaption>plane.json at rest</figcaption>
+				</td>
+			  </tr>
+			</table>
+		</div>
+
 		</div>
 	</body>
 </html>
